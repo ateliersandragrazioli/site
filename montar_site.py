@@ -280,9 +280,14 @@ def pagina(titulo, descricao, corpo, atual=""):
 
 def largura(arq):
     # Lê a largura real da foto (para o navegador escolher a versão certa).
-    import subprocess
-    out = subprocess.run(["sips", "-g", "pixelWidth", str(arq)], capture_output=True, text=True).stdout
-    return int(out.split()[-1])
+    try:
+        from PIL import Image
+    except ImportError:
+        import subprocess
+        out = subprocess.run(["sips", "-g", "pixelWidth", str(arq)], capture_output=True, text=True).stdout
+        return int(out.split()[-1])
+    with Image.open(arq) as foto:
+        return foto.size[0]
 
 
 def img(nome, alt, extra="", sizes="(max-width: 860px) 100vw, 45vw"):
