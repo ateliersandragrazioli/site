@@ -1,6 +1,8 @@
 """Monta o site sandragrazioli.com.br (vitrine): index.html e privacidade.html.
 Os dados que ainda faltam ficam em DADOS. Quando chegarem, é só preencher e rodar de novo: python3 montar_site.py"""
 import json
+import os
+import sys
 from pathlib import Path
 from urllib.parse import quote
 
@@ -9,12 +11,15 @@ AQUI = Path(__file__).parent
 DADOS = {
     "nome": "Sandra Grazioli Arte Cerâmica",
     "whatsapp": "5511991811971",          # só números com DDI, ex.: 5511999999999. Vazio = botões levam para o Contato.
-    "email": "ateliersandragrazioli@gmail.com",             # vazio = mostra "em breve"
+    # O e-mail vem da variável EMAIL_ATELIE do ambiente do Claude (não fica escrito no código).
+    "email": os.environ.get("EMAIL_ATELIE", "").strip(),
     "instagram": "ateliersandragrazioli",
     "lojas": [               # (nome, cidade ou bairro, link opcional). A Bárbara vai mandar a lista.
         ("Design Supplier", "Rua Dr. Diogo de Faria, 1158<br>São Paulo, SP", "https://www.instagram.com/designsupplier/"),
     ],
 }
+if not DADOS["email"]:
+    sys.exit("Falta o e-mail do ateliê: configure a variável EMAIL_ATELIE no ambiente. Nada foi mudado no site.")
 MSG_WHATS = "Olá, Sandra! Vi suas peças no site e gostaria de saber mais."
 
 FALTA = '<span class="falta">a preencher</span>'

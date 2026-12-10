@@ -16,7 +16,8 @@ O site é **https://sandragrazioli.com.br**, hospedado no GitHub Pages (reposit�
 | Colocar uma peça nova (manda foto + medida) | `python3 ferramentas/peca.py adicionar FOTO --titulo ... --medida ... --tipo ... --descricao ... --centro ...` e depois `python3 montar_site.py` |
 | "Vendi a peça X" / "tira a peça X" | `python3 ferramentas/peca.py vendida "X" [--medida ...]` e depois `python3 montar_site.py` |
 | Mudar um texto (sobre, perguntas, como encomendar) | Editar o texto em `montar_site.py` e rodar `python3 montar_site.py` |
-| Mudar WhatsApp, e-mail ou Instagram | Editar `DADOS` no topo de `montar_site.py` |
+| Mudar WhatsApp ou Instagram | Editar `DADOS` no topo de `montar_site.py` |
+| Mudar o e-mail | O e-mail vem da variável EMAIL_ATELIE do ambiente, não do código. Nunca escreva o e-mail no código. |
 | Adicionar uma loja | Editar `DADOS["lojas"]` em `montar_site.py` |
 | "Desfaz o que você fez" | `git revert` do último commit, e publicar |
 
@@ -50,3 +51,5 @@ git commit -m "Descrição curta do que mudou"
 git push origin main
 ```
 Se o `pip` pedir: `pip install pillow` (para tratar as fotos).
+
+Se o montar_site.py parar dizendo que falta o e-mail, não publique nada: diga à Sandra que falta uma configuração e que a Bárbara resolve.
