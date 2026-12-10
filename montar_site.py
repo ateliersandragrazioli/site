@@ -483,6 +483,7 @@ def encomendar():
 <section class="bloco linho" id="perguntas"><div class="wrap">
   <div class="cab-bloco"><p class="olho">Perguntas frequentes</p><h2>Antes de encomendar</h2></div>
   <div class="perguntas">{perguntas}</div>
+  <p style="margin-top:40px">Cada peça é embalada com cuidado no ateliê.</p>
 </div></section>
 """
     return pagina("Como encomendar · Sandra Grazioli", "Como encomendar uma peça de Sandra Grazioli: orçamento pelo WhatsApp, pagamento e entrega combinados com você.", corpo, atual="encomendar")
